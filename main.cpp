@@ -1,8 +1,11 @@
+#include <numeric>
+
 #include "Solution.cpp"
+#include "Solution2.cpp"
 
 void printList(ListNode* head);
 
-void printVector(vector<vector<string>> vec) {
+void printVector(vector<vector<int>> vec) {
     for (const auto& row : vec) {
         for (const auto& str : row) {
             cout << str << " \n";
@@ -12,7 +15,7 @@ void printVector(vector<vector<string>> vec) {
 }
 
 int main() {
-    ac
+    cout<< addBinary("11","1");
     return 0;
 }
 

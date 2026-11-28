@@ -1,21 +1,8 @@
 //
 // Created by vuk00 on 11/5/2026.
 //
-#include <iostream>
-#include <map>
-#include <set>
-#include <vector>
-#include <stack>
-#include <algorithm>
-#include <unordered_map>
-using namespace std;
-struct ListNode {
-    int val;
-    ListNode *next;
-    ListNode() : val(0), next(nullptr) {}
-    ListNode(int x) : val(x), next(nullptr) {}
-    ListNode(int x, ListNode *next) : val(x), next(next) {};
-};
+#include  "ImportsUsed.h"
+
 class Solution {
 public:
     int maxSubArray(vector<int>& nums) {
@@ -366,5 +353,166 @@ public:
         QueenBacktrack(res , curr , 0);
         return res;
 
+    }
+
+    int countStaircase(vector<int>& nums) {
+        int res = nums.size();
+        vector<unordered_map<int , int >::iterator>order;
+        unordered_map<int,int>freq;
+        for (int n : nums) {
+            if(freq[n] == 0) {
+                order.push_back(freq.find(n));
+            }
+            freq[n] = freq[n] + 1;
+        }
+        int k = 0;
+
+        return res;
+    }
+    int strStr(string haystack, string needle) {
+        int curr = 0;
+        for(int i = 0 ; i < haystack.size() ; i ++ ) {
+            while (curr < needle.size() && curr + i < haystack.size()) {
+                if(haystack[i + curr] == needle[curr]) {
+                    curr++;
+                    if(curr == needle.size())return i;
+                }
+                else{curr = 0; break;}
+            }
+        }
+        return -1;
+    }
+
+    bool isValid(string s) {
+        stack<char> oppend_brackets;
+        for (char& c : s) {
+            switch (c) {
+                case '(':case '[':case'{': {
+                    oppend_brackets.push(c);
+                    break;
+                }
+                case ')': {
+                    if(oppend_brackets.top() != '(')return false;
+                    oppend_brackets.pop();
+                    break;
+                }
+                case ']': {
+                    if(oppend_brackets.top() != '[')return false;
+                    oppend_brackets.pop();
+                    break;
+                }
+                case '}': {
+                    if(oppend_brackets.top() != '{')return false;
+                    break;
+                }
+            }
+        }
+        return oppend_brackets.empty();
+    }
+
+    int longestValidParentheses(string s) {
+        int res = 0 , curr = 0;
+        stack<pair<char , int>> bracket_stack;
+        for( char c : s ) {
+            if( c == '(') {
+                bracket_stack.push({c , curr});
+                curr = 0;
+            }else {
+                if(!bracket_stack.empty()) {
+                    curr += 2 + bracket_stack.top().second;
+                    bracket_stack.pop();
+                    if(curr > res)res = curr;
+                }
+                else curr = 0;
+            }
+        }
+        if(curr > res)res = curr;
+        return res;
+    }
+
+
+    // to do leetcode multiplystrings question 43
+    string multiply(string num1, string num2) {
+        if(num1 == "0" || num2 == "0")return 0;
+        else if (num1 == "1")return num2;
+        else if (num2 == "1")return num1;
+
+        string res = "";
+        for (int i = 0 ; i < num1.size() ; i++) {
+            int digit1 = num1[i] - '0';
+            for(int j = 0 ; j < num2.size() ; j++) {
+                int digit2 = num2[j] - '0';
+                digit2 *= digit1;
+                int reminder = digit2/10;
+            }
+        }
+    }
+
+    int numDecodings(string s) {
+        int val = 1 , val1 = 1, val2 = 1;
+        if ( s[0] == '0') return 0;
+        if(s.size() == 1)return 1;
+        for (int i = 1 ; i < s.size() ; i++) {
+            int digit = s[i] - '0';
+            if (digit == 0)
+                {
+                    if (s[i-1] - '0' >=3)return 0;
+                    break;
+                }
+            else {
+                if((s[i-1] == '2' && digit < 7) || s[i-1] == '1') val+=val2;
+            }
+            val2 = val1;
+            val1 = val;
+        }
+        return val;
+    }
+
+    int climbStairs2(int n) {
+        if (n == 1) return 1;
+        else if (n == 2)  return 2;
+        else return (climbStairs(n-1) + climbStairs(n-2));
+    }
+    int climbStairs(int n) {
+        if (n == 1) return 1;
+        else if (n == 2)  return 2;
+        vector<long long>memory = {1,2};
+        for(int i = 0 ; i < n-2 ; i++) {
+            memory[i%2] = memory[i%2] + memory[(i+1)%2];
+        }
+        return memory[n%2];
+    }
+
+    vector<vector<int>> generate(int numRows) {
+
+        if (numRows == 1) return {{1}};
+        if(numRows == 2) return {{1} ,{1,1} };
+
+        vector<vector<int>>res = {{1} ,{1,1}};
+        for (int row = 2 ; row < numRows  ; row++) {
+            vector<int>new_row {1};
+            for(int j = 0 ; j < row-1 ; j++ ) {
+                new_row.push_back(res[row-1][j] + res[row-1][j+1]);
+            }
+            new_row.push_back(1);
+            res.push_back(new_row);
+        }
+        return res;
+    }
+
+    vector<int> getRow(int rowIndex) {
+        if(rowIndex == 1) return {1};
+        if(rowIndex == 2) return {1,1};
+
+        vector<int>res = {1,1};
+        for (int row = 2 ; row < rowIndex  ; row++) {
+            vector<int>new_row {1};
+            for(int j = 0 ; j < row-1 ; j++ ) {
+                new_row.push_back(res[j] + res[j+1]);
+            }
+            new_row.push_back(1);
+            res = new_row;
+        }
+        return res;
     }
 };

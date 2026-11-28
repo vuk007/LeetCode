@@ -4,4 +4,5 @@ project(leetcode)
 set(CMAKE_CXX_STANDARD 17)
 
 add_executable(untitled main.cpp
-        Solution.cpp)
+        Solution.cpp
+        ImportsUsed.h)
